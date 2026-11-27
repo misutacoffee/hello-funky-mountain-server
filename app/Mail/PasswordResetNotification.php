@@ -41,7 +41,7 @@ class PasswordResetNotification extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'mail.forgot-password-notification',
+            markdown: 'mail.forgot-password-notification',
             with: [
                 'name' => $this->user->name,
                 'email' => $this->user->email,
