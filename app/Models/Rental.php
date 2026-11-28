@@ -12,10 +12,11 @@ class Rental extends Model
 
     protected $fillable = [
         'name',
-        'rental_date',
+        'start_date',
+        'end_date',
         'return_date',
         'description',
-        'note',
+        'is_complete',
         'contract_uuid',
         'user_uuid',
         'uuid',

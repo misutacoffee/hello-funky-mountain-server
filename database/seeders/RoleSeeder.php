@@ -15,10 +15,12 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         $roles = [
-            'sudo',
-            'user', 
             'admin', 
-            'dev',  
+            'contract_user', 
+            'dev', 
+            'guest', 
+            'sudo', 
+            'user', 
         ];
 
         foreach($roles as $name){

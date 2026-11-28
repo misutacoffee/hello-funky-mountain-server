@@ -14,10 +14,12 @@ return new class extends Migration
         Schema::create('rentals', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();
-            $table->date('rental_date')->nullable();
+            // need more dates or other info?
+            $table->date('start_date')->nullable();
+            $table->date('end_date')->nullable();
             $table->date('return_date')->nullable();
             $table->text('description')->nullable();
-            $table->text('note')->nullable();
+            $table->boolean('is_complete')->default(false);
             $table->foreignUuid('contract_uuid')->constrained('contracts', 'uuid')->onDelete('cascade');
             $table->foreignUuid('user_uuid')->constrained('users', 'uuid')->onDelete('cascade');
             $table->uuid('uuid')->unique();

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('serial_number')->nullable();
             $table->string('type')->nullable();
             $table->text('description')->nullable();
-            $table->text('note')->nullable();
+            $table->text('note')->nullable(); // maybe delete notes all together and make a note table where you can link notes for multiple models in one table
             $table->string('rental_rate')->nullable();
             $table->string('rental_unit')->nullable();
             $table->string('status')->nullable();

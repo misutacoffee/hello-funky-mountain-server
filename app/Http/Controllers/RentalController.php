@@ -46,10 +46,11 @@ class RentalController extends Controller
     {
         $request->validate([
             'name' => 'nullable|string', 
-            'rental_date' => 'nullable|string', 
+            'start_date' => 'nullable|string', 
+            'end_date' => 'nullable|string', 
             'return_date' => 'nullable|string', 
             'description' => 'nullable|string', 
-            'note' => 'nullable|string', 
+            'is_complete' => 'required|boolean', 
             'contract_uuid' => 'required|uuid', 
             'user_uuid' => 'required|uuid', 
             'uuid' => 'required|uuid', 
@@ -105,10 +106,11 @@ class RentalController extends Controller
     {
         $request->validate([
             'name' => 'nullable|string', 
-            'rental_date' => 'nullable|string', 
+            'start_date' => 'nullable|string', 
+            'end_date' => 'nullable|string', 
             'return_date' => 'nullable|string', 
             'description' => 'nullable|string', 
-            'note' => 'nullable|string', 
+            'is_complete' => 'required|boolean', 
             'contract_uuid' => 'required|uuid', 
             'user_uuid' => 'required|uuid', 
             'uuid' => 'required|uuid', 

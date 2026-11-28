@@ -24,10 +24,11 @@ class RentalFactory extends Factory
             'name' => fake()->words(2, true), 
             'user_uuid' => User::inRandomOrder()->first()->uuid,
             'contract_uuid' => Contract::inRandomOrder()->first()->uuid,
-            'rental_date' => fake()->dateTimeBetween('-1 year', 'now'),
+            'start_date' => fake()->dateTimeBetween('-1 year', 'now'),
+            'end_date' => fake()->dateTimeBetween('-1 year', 'now'),
             'return_date' => fake()->dateTimeBetween('now', '+1 year'),
             'description' => fake()->paragraph(),
-            'note' => fake()->paragraph(),
+            'is_complete' => fake()->boolean(0.5),
             'uuid' => Str::uuid(),
         ];
     }

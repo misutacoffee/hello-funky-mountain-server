@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('state')->nullable();
             $table->string('zip')->nullable();
             $table->text('description')->nullable();
-            $table->text('note')->nullable();
+            $table->text('note')->nullable(); // create dedicated notes table?
             $table->boolean('is_active')->default(true);
             $table->foreignUuid('user_uuid')->constrained('users', 'uuid')->onDelete('cascade');
             $table->uuid('uuid')->unique();

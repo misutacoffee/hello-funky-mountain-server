@@ -4,6 +4,20 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Contract;
+use App\Models\ContractUser;
+use App\Models\Equipment;
+use App\Models\Group;
+use App\Models\Invoice;
+use App\Models\ManufacturerModel;
+use App\Models\Rental;
+use App\Models\RentalEquipment;
+use App\Models\RentalInvoice;
+use App\Models\Role;
+use App\Models\Service;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DemoSeeder extends Seeder
 {
@@ -12,6 +26,183 @@ class DemoSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        // DEMO USER
+        $role = Role::where('name', 'user')->firstOrFail();
+        $user = User::create([
+            'name' => 'Richard Boulder', 
+            'email' => 'rboulder@hellofunkymountain.com', 
+            'password' => Hash::make('password'), 
+            'email_verified_at' => null,
+            'is_active' => true, 
+            'is_approved' => true, 
+            'uuid' => Str::uuid(), 
+            'remember_token' => null,
+        ]);
+        $user->roles()->attach($role->uuid);
+        // EQUIPMENT
+        $equipmentNames = [
+            'Sorsha',
+            'Booker', 
+            'Jetson', 
+            'Earl', 
+            'Bobert', 
+            'Dandy', 
+            'Pinetree', 
+            'Chipmunk', 
+            'Queen', 
+            'Airport', 
+            'Oscar', 
+            'Leslie', 
+            'Sandwich', 
+            'Suit', 
+            'Abyss', 
+            'Pearl', 
+            'Hickory', 
+            'Milo', 
+            'Mitchelle', 
+            'Roxy', 
+            'Clay', 
+            'Helio', 
+            'Buster', 
+            'Wolfe', 
+        ]; 
+        $usedModelUuids = [];
+        foreach($equipmentNames as $name){
+            $model = ManufacturerModel::whereNotIn('uuid', $usedModelUuids)->inRandomOrder()->first();
+            $equipment = Equipment::create([
+                'name' => $name, 
+                'serial_number' => null, 
+                'type' => null, 
+                'description' => null, 
+                'note' => null, 
+                'rental_rate' => null, 
+                'rental_unit' => null, 
+                'status' => null, 
+                'is_active' => true, 
+                'user_uuid' => $user->uuid, 
+                'manufacturer_model_uuid' => $model->uuid, 
+                'uuid' => fake()->uuid(), 
+            ]);
+            array_push($usedModelUuids, $equipment->uuid);
+        }
+        // CONTRACTS
+        $contractNames = [
+            'Wedfinity', 
+            'Pixoly', 
+            'Memory Lens', 
+            'Focus Frame', 
+            'Frolic', 
+            'Eventopia', 
+            'Kaleido Events', 
+            'Connectique', 
+            'Celebration Nexus', 
+            'WonderNest', 
+            'FunQuest', 
+            'EchoVibe', 
+            'Basswave', 
+            'Bass Nest', 
+            'Stream Flow', 
+            'Stream Sphere', 
+            'Festilink', 
+            'Joy Craft', 
+        ];
+        foreach($contractNames as $name){
+            $contract = Contract::create([
+                'name' => $name, 
+                'display_name' => $name, 
+                'phone' => fake()->phoneNumber(), // 4/5 chance to have
+                'email' => fake()->unique()->safeEmail(), 
+                'primary_address' => fake()->streetAddress(), 
+                'secondary_address' => null, 
+                'tertiary_address' => null, 
+                'city' => fake()->city(), 
+                'state' => fake()->stateAbbr(), 
+                'zip' => fake()->postcode(), 
+                'description' => null, 
+                'note' => null, 
+                'is_active' => true, 
+                'user_uuid' => $user->uuid, 
+                'uuid' => Str::uuid(), 
+            ]);
+            // RENTAL 
+            for($i = 0; $i < random_int(1, 3); $i++){
+                $complete = random_int(1, 2);
+                if($complete == 1){
+                    // finished
+                    $start_date = fake()->date();
+                    $end_date = fake()->date();
+                    $return_date = fake()->date(); // date
+                }else{
+                    // in progress
+                }
+                Rental::create([
+                    'name' => $name.' Rental#'.$i, 
+                    'start_date' => null, 
+                    'end_date' => null, 
+                    'return_date' => null, 
+                    'description' => null, 
+                    'is_complete' => $complete == 1 ? true : false, 
+                    'contract_uuid' => $contract->uuid, 
+                    'user_uuid' => $user->uuid, 
+                    'uuid' => Str::uuid(), 
+                ]);
+            }
+        }
+        // CONTRACT USERS
+        $role = Role::where('name', 'contract_user')->firstOrFail();
+        $contractUserNames = [
+            'Josephine Perkins',
+            'Jasper Oliver', 
+            'Taylor Mcgrath', 
+            'Charlie Gray', 
+            'Robin Barnes', 
+            'Eden Ramsey', 
+            'Marion Warner', 
+            'Ronnie Erickson', 
+            'Charley Sawyer', 
+            'Dillon Wyatt', 
+            'Evelyn Wood', 
+            'Fletcher Ware', 
+            'Evangeline Huerta', 
+            'Nevaeh Terry', 
+            'Cleo Poole', 
+            'Casey Stewart', 
+            'Regan Lee', 
+            'Levi Fox', 
+            'Regan Lee', 
+            'Casey Stewart', 
+            'Cleo Poole', 
+            'Nevaeh Terry', 
+            'Claudia Carr', 
+            'Evangeline Huerta', 
+            'Fletcher Ware', 
+            'Evelyn Wood', 
+            'Dillon Wyatt', 
+            'Charley Sawyer', 
+            'Dante Holt', 
+            'Kieran Aguirre', 
+            'Luka Lambert', 
+            'Cory Middleton', 
+            'Ronnie Erickson', 
+            'Corey Browne', 
+            'Seren Haynes', 
+            'Jordan Robbins', 
+        ];
+        foreach($contractUserNames as $name){
+            $user = User::create([
+                'name' => $name, 
+                'email' => fake()->email(), 
+                'password' => Hash::make('password'), 
+                'email_verified_at' => null,
+                'is_active' => true, 
+                'is_approved' => true, 
+                'uuid' => Str::uuid(), 
+                'remember_token' => null,
+            ]);
+            $user->roles()->attach($role->uuid);
+        }
+        // rentals 1-3x each contract
+
+        // invoice 1-2x each rental
     }
 }
