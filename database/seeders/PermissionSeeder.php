@@ -1,0 +1,135 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+use App\Models\Permission;
+
+class PermissionSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $permissions = [
+            'audit_logs.export', 
+            'audit_logs.view', 
+            'categories.create', 
+            'categories.delete', 
+            'categories.update', 
+            'categories.view', 
+            'contracts.activate', 
+            'contracts.assign_users', 
+            'contracts.create', 
+            'contracts.deactivate', 
+            'contracts.delete', 
+            'contracts.manage_users', 
+            'contracts.update', 
+            'contracts.view', 
+            'contracts.view_contracts', 
+            'contracts.view_history', 
+            'contracts.view_invoices', 
+            'contracts.view_rentals', 
+            'dashboard.view_admin', 
+            'dashboard.view_dev', 
+            'dashboard.view_sudo', 
+            'dashboard.view_user', 
+            'equipment.create', 
+            'equipment.delete', 
+            'equipment.update', 
+            'equipment.view', 
+            'group.create', 
+            'group.delete', 
+            'group.update', 
+            'group.view', 
+            'invoices.approve', 
+            'invoices.complete', 
+            'invoices.create', 
+            'invoices.delete', 
+            'invoices.reject', 
+            'invoices.reopen', 
+            'invoices.review', 
+            'invoices.submit', 
+            'invoices.update', 
+            'invoices.view', 
+            'invoices.view_history', 
+            'manufacturers.create', 
+            'manufacturers.delete', 
+            'manufacturers.update', 
+            'manufacturers.view', 
+            'models.create', 
+            'models.delete', 
+            'models.update', 
+            'models.view', 
+            'notifications.create', 
+            'notifications.delete', 
+            'notifications.manage', 
+            'notifications.mark_read', 
+            'notifications.send', 
+            'notifications.view', 
+            'permissions.create', 
+            'permissions.delete', 
+            'permissions.update', 
+            'permissions.view', 
+            'profile.update', 
+            'profile.view', 
+            'profile.view_all', 
+            'rentals.approve', 
+            'rentals.archive', 
+            'rentals.assign_equipment', 
+            'rentals.complete', 
+            'rentals.create', 
+            'rentals.delete', 
+            'rentals.reject', 
+            'rentals.release', 
+            'rentals.reopen', 
+            'rentals.restore', 
+            'rentals.review', 
+            'rentals.revoke', 
+            'rentals.schedule', 
+            'rentals.view', 
+            'rentals.update', 
+            'rentals.unschedule', 
+            'rentals.view_history', 
+            'roles.assign_permissions', 
+            'roles.create', 
+            'roles.delete', 
+            'roles.update', 
+            'roles.view', 
+            'settings.manage_application', 
+            'settings.manage_email', 
+            'settings.manage_integrations', 
+            'settings.manage_security', 
+            'settings.update', 
+            'settings.view', 
+            'system.backup', 
+            'system.export', 
+            'system.import', 
+            'system.manage', 
+            'system.restore', 
+            'system.view', 
+            'users.activate', 
+            'users.assign_roles', 
+            'users.assign_contracts', 
+            'users.create', 
+            'users.deactivate', 
+            'users.delete', 
+            'users.reset_password', 
+            'users.update', 
+            'users.view', 
+            'users.view_activity', 
+        ];
+
+        foreach($permissions as $name){
+            $permission = [
+                'name' => $name, 
+                'is_active' => true, 
+                'uuid' => Str::uuid(), 
+            ];
+            Permission::create($permission);
+        }
+    }
+}

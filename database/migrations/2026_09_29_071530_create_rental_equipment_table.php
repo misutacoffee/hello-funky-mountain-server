@@ -17,8 +17,8 @@ return new class extends Migration
             $table->uuid('equipment_uuid');
             $table->integer('quantity')->nullable();
             $table->string('unit')->nullable();
-            $table->decimal('price', 10, 2)->nullable();
-            $table->decimal('total', 10, 2)->nullable();
+            $table->decimal('price', 20, 2)->nullable();
+            $table->decimal('total', 20, 2)->nullable();
             $table->text('note')->nullable();
             $table->uuid('uuid')->unique();
             $table->timestamps();

@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->boolean('is_active')->default(true);
+            $table->boolean('is_approved')->default(true);
             $table->uuid('uuid')->unique();
             $table->timestamps();
         });
