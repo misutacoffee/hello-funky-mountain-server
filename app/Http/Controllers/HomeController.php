@@ -16,12 +16,12 @@ class HomeController extends Controller
     public function show(Request $request)
     {
         $user = $request->user();
-        $contracts = Contract::where('user_uuid', $user->uuid)->get();
-        $equipment = Equipment::where('user_uuid', $user->uuid)->get();
+        $contracts = $user ? Contract::where('user_uuid', $user->uuid)->get() : [];
+        $equipment = $user ?  Equipment::where('user_uuid', $user->uuid)->get() : [];
         $manufacturers = Manufacturer::get();
         $manufacturerModels = ManufacturerModel::get();
-        $invoices = Invoice::where('user_uuid', $user->uuid)->get();
-        $rentals = Rental::where('user_uuid', $user->uuid)->get();
+        $invoices = $user ?  Invoice::where('user_uuid', $user->uuid)->get() : [];
+        $rentals = $user ?  Rental::where('user_uuid', $user->uuid)->get() : [];
         $users = User::get();
         $homeData = [
             'contracts' => $contracts,

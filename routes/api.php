@@ -14,7 +14,7 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RentalController;
 
-Route::middleware(['auth:sanctum', 'verified'])->group(function(){
+// Route::middleware(['auth:sanctum', 'verified'])->group(function(){
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'show']);
     Route::resource('/contracts', ContractController::class);
     Route::resource('/equipment', EquipmentController::class);
@@ -32,7 +32,7 @@ Route::middleware(['auth:sanctum', 'verified'])->group(function(){
     Route::get('/contracts/{uuid}/invoices/create', [InvoiceController::class, 'createByContract']);
     Route::get('/rentals/{uuid}/invoices', [InvoiceController::class, 'indexByRental']);
     Route::get('/rentals/{uuid}/invoices/create', [InvoiceController::class, 'createByRental']);
-});
+// });
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
