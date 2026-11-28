@@ -12,6 +12,9 @@ return [
     | other UI elements where an application name needs to be displayed.
     |
     */
+    'default_user_name' => env('DEFAULT_USER_NAME', 'Administration'),
+    'default_user_email' => env('DEFAULT_USER_EMAIL', 'admin@hellofunkymountain.com'),
+    'default_user_password' => env('DEFAULT_USER_PASSWORD', 'password'),
 
     'name' => env('APP_NAME', 'Hello Funky Mountain'),
 
