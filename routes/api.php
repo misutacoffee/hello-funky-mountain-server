@@ -4,9 +4,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DevController;
 use App\Http\Controllers\ContractController;
+use App\Http\Controllers\DevController;
 use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\GuestController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\ManufacturerController;
 use App\Http\Controllers\ManufacturerModelController;
@@ -14,8 +15,10 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RentalController;
 
+Route::get('guest/home', [GuestController::class, 'home']);
+
 // Route::middleware(['auth:sanctum', 'verified'])->group(function(){
-    Route::get('/home', [App\Http\Controllers\HomeController::class, 'show']);
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'show'])->middleware('auth:sanctum');
     Route::resource('/contracts', ContractController::class);
     Route::resource('/equipment', EquipmentController::class);
     Route::resource('/invoices', InvoiceController::class);
@@ -26,7 +29,7 @@ use App\Http\Controllers\RentalController;
     Route::resource('/rentals', RentalController::class);
     Route::get('/manufacturers/{uuid}/models', [ManufacturerModelController::class, 'indexByManufacturer']);
     Route::get('/manufacturers/{uuid}/models/create', [ManufacturerModelController::class, 'createByManufacturer']);
-    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('/contracts/{uuid}/rentals', [RentalController::class, 'indexByContract']);
     Route::get('/contracts/{uuid}/invoices', [InvoiceController::class, 'indexByContract']);
     Route::get('/contracts/{uuid}/invoices/create', [InvoiceController::class, 'createByContract']);
