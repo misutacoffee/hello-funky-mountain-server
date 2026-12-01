@@ -19,11 +19,11 @@ class ContractUserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'phone' => fake()->phoneNumber(),
-            'email' => fake()->unique()->safeEmail(),
-            'description' => fake()->paragraph(),
-            'note' => fake()->paragraph(),
+            'name' => $this->faker->name(),
+            'phone' => $this->faker->phoneNumber(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'description' => $this->faker->paragraph(),
+            'note' => $this->faker->paragraph(),
             'is_active' => true,
             'contract_uuid' => Contract::inRandomOrder()->first()->uuid,
             'uuid' => \Illuminate\Support\Str::uuid(),

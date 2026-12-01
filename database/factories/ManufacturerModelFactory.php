@@ -20,10 +20,10 @@ class ManufacturerModelFactory extends Factory
     {
         return [
 
-            'name' => fake()->word(),
-            'type' => fake()->words(2, true), 
-            'description' => fake()->paragraph(),
-            'note' => fake()->paragraph(),
+            'name' => $this->faker->word(),
+            'type' => $this->faker->words(2, true), 
+            'description' => $this->faker->paragraph(),
+            'note' => $this->faker->paragraph(),
             'is_active' => true,
             'manufacturer_uuid' => Manufacturer::inRandomOrder()->first()->uuid,
             'uuid' => \Illuminate\Support\Str::uuid(),

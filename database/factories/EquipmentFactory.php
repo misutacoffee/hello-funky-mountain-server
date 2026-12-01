@@ -21,11 +21,11 @@ class EquipmentFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->word(),
-            'description' => fake()->paragraph(),
-            'note' => fake()->paragraph(),
+            'name' => $this->faker->word(),
+            'description' => $this->faker->paragraph(),
+            'note' => $this->faker->paragraph(),
             'serial_number' => Str::random(10),
-            'type' => fake()->words(2, true), 
+            'type' => $this->faker->words(2, true), 
             'is_active' => true,
             'user_uuid' => User::inRandomOrder()->first()->uuid,
             'manufacturer_model_uuid' => ManufacturerModel::inRandomOrder()->first()->uuid,

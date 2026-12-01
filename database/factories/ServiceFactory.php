@@ -19,9 +19,9 @@ class ServiceFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->word(),
-            'description' => fake()->paragraph(),
-            'note' => fake()->paragraph(),
+            'name' => $this->faker->word(),
+            'description' => $this->faker->paragraph(),
+            'note' => $this->faker->paragraph(),
             'is_active' => true,
             'user_uuid' => User::inRandomOrder()->first()->uuid,
             'uuid' => \Illuminate\Support\Str::uuid(),
