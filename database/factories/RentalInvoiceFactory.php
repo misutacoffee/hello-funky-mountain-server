@@ -21,11 +21,11 @@ class RentalInvoiceFactory extends Factory
      */
     public function definition(): array
     {
-        $subtotal = $this->faker->randomFloat(2, 1, 99999999);
+        $subtotal = fake()->randomFloat(2, 1, 99999999);
         $tax = round($subtotal * 0.08, 2);
         $total = round($subtotal + $tax, 2);
         return [
-            'title' => $this->faker->words(3, true), 
+            'title' => fake()->words(3, true), 
             'contract_uuid' => Contract::inRandomOrder()->first()->uuid, 
             'rental_uuid' => Rental::inRandomOrder()->first()->uuid, 
             'purchase_order_number' => null, 
@@ -33,9 +33,9 @@ class RentalInvoiceFactory extends Factory
             'tax' => $tax, 
             'total' => $total, 
             'status' => null, 
-            'invoice_date' => $this->faker->dateTimeBetween('-1 year', 'now'), 
-            'due_date' => $this->faker->dateTimeBetween('-1 year', 'now'), 
-            'paid_date' => $this->faker->dateTimeBetween('-1 year', 'now'), 
+            'invoice_date' => fake()->dateTimeBetween('-1 year', 'now'), 
+            'due_date' => fake()->dateTimeBetween('-1 year', 'now'), 
+            'paid_date' => fake()->dateTimeBetween('-1 year', 'now'), 
             'user_uuid' => User::inRandomOrder()->first()->uuid,
             'uuid' => Str::uuid(), 
         ];

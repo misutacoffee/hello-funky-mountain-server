@@ -18,9 +18,9 @@ class ManufacturerFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->word(),
-            'description' => $this->faker->paragraph(),
-            'note' => $this->faker->paragraph(),
+            'name' => fake()->word(),
+            'description' => fake()->paragraph(),
+            'note' => fake()->paragraph(),
             'is_active' => true,
             'uuid' => \Illuminate\Support\Str::uuid(),
         ];
