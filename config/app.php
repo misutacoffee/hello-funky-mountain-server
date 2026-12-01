@@ -16,6 +16,10 @@ return [
     'default_user_email' => env('DEFAULT_USER_EMAIL', 'admin@hellofunkymountain.com'),
     'default_user_password' => env('DEFAULT_USER_PASSWORD', 'password'),
 
+    'demo_user_name' => env('DEMO_USER_NAME', 'Demo User'),
+    'demo_user_email' => env('DEMO_USER_EMAIL', 'demo@hellofunkymountain.com'),
+    'demo_user_password' => env('DEMO_USER_PASSWORD', 'password'),
+
     'name' => env('APP_NAME', 'Hello Funky Mountain'),
 
     /*

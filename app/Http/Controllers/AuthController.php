@@ -41,7 +41,6 @@ class AuthController extends Controller
                 'token' => $token, 
             ]);
         }else{
-            $user = Auth::user();
             return response()->json([
                 'success' => false, 
                 'message' => "Login failed.", 

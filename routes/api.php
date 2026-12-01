@@ -14,8 +14,9 @@ use App\Http\Controllers\ManufacturerModelController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RentalController;
-
+    
 Route::get('guest/home', [GuestController::class, 'home']);
+Route::get('guest/enter-demo-mode', [GuestController::class, 'enterDemoMode']);
 
 // Route::middleware(['auth:sanctum', 'verified'])->group(function(){
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'show'])->middleware('auth:sanctum');

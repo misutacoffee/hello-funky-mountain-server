@@ -29,9 +29,9 @@ class DemoSeeder extends Seeder
         // DEMO USER
         $role = Role::where('name', 'user')->firstOrFail();
         $user = User::create([
-            'name' => 'Richard Boulder', 
-            'email' => 'rboulder@hellofunkymountain.com', 
-            'password' => Hash::make('password'), 
+            'name' => config('app.demo_user_name', 'Demo User'),
+            'email' => config('app.demo_user_email', 'demo@hellofunkymountain.com'),
+            'password' => Hash::make(config('app.demo_user_password', 'password')),
             'email_verified_at' => null,
             'is_active' => true, 
             'is_approved' => true, 

@@ -28,4 +28,29 @@ class GuestController extends Controller
         ];
         return response()->json($homeData);
     }
+
+    public function enterDemoMode()
+    {
+        $credentials = [
+            'email' => config('app.demo_user_email', 'demo@hellofunkymountain.com'),
+            'password' => config('app.demo_user_password', 'password'),
+        ];
+        if (auth()->attempt($credentials)) {
+            $user = auth()->user();
+            $token = $user->createToken('token')->plainTextToken;
+            return response()->json([
+                'success' => true,
+                'message' => "Demo mode login successful.",
+                'user' => $user,
+                'token' => $token,
+            ]);
+        } else {
+            return response()->json([
+                'success' => false,
+                'message' => "Demo mode login failed.",
+            ]); 
+        }
+    }
+
+
 }
