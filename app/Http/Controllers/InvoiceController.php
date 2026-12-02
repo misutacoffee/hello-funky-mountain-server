@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Contract;
 use App\Models\Invoice;
 use App\Models\Rental;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class InvoiceController extends Controller
 {
@@ -94,6 +95,13 @@ class InvoiceController extends Controller
     {
         $invoice = Invoice::where('uuid', $uuid)->with('contract', 'rental')->first();
         return response()->json($invoice);
+    }
+
+    public function download(string $uuid)
+    {
+        $invoice = Invoice::where('uuid', $uuid)->with('contract', 'rental')->first();
+        $pdf = Pdf::loadView('pdf.invoice');
+        return $pdf->download('invoice.pdf');
     }
 
     /**

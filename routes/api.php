@@ -23,6 +23,7 @@ Route::get('guest/enter-demo-mode', [GuestController::class, 'enterDemoMode']);
     Route::resource('/contracts', ContractController::class)->middleware('auth:sanctum');
     Route::resource('/equipment', EquipmentController::class)->middleware('auth:sanctum');
     Route::resource('/invoices', InvoiceController::class)->middleware('auth:sanctum');
+    Route::get('/invoices/{uuid}/download', [InvoiceController::class, 'download'])->middleware('auth:sanctum');
     Route::resource('/manufacturers', ManufacturerController::class);
     Route::resource('/messages', MessageController::class)->middleware('auth:sanctum');
     Route::resource('/models', ManufacturerModelController::class);
