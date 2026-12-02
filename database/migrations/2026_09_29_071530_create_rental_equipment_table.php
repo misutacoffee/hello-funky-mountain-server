@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('rental_uuid');
             $table->uuid('equipment_uuid');
-            $table->integer('quantity')->nullable();
+            $table->string('quantity')->nullable();
             $table->string('unit')->nullable();
             $table->decimal('price', 20, 2)->nullable();
             $table->decimal('total', 20, 2)->nullable();

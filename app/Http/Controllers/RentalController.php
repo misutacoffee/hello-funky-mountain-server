@@ -58,8 +58,8 @@ class RentalController extends Controller
             'rental_equipment.*.equipment_uuid' => 'required|uuid', 
             'rental_equipment.*.quantity' => 'nullable|string', 
             'rental_equipment.*.unit' => 'nullable|string', 
-            'rental_equipment.*.price' => 'nullable|decimal', 
-            'rental_equipment.*.total' => 'nullable|decimal',
+            'rental_equipment.*.price' => 'nullable|string', 
+            'rental_equipment.*.total' => 'nullable|string',
             'rental_equipment.*.note' => 'nullable|string', 
             'rental_equipment.*.uuid' => 'required|uuid',  
         ]);
@@ -118,8 +118,8 @@ class RentalController extends Controller
             'rental_equipment.*.equipment_uuid' => 'required|uuid', 
             'rental_equipment.*.quantity' => 'nullable|string', 
             'rental_equipment.*.unit' => 'nullable|string', 
-            'rental_equipment.*.price' => 'nullable|decimal', 
-            'rental_equipment.*.total' => 'nullable|decimal',
+            'rental_equipment.*.price' => 'nullable|string', 
+            'rental_equipment.*.total' => 'nullable|string',
             'rental_equipment.*.note' => 'nullable|string', 
             'rental_equipment.*.uuid' => 'required|uuid',  
         ]);

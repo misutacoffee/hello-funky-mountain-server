@@ -126,26 +126,71 @@ class DemoSeeder extends Seeder
             ]);
             // RENTAL 
             for($i = 0; $i < random_int(1, 3); $i++){
-                $complete = random_int(1, 2);
-                if($complete == 1){
-                    // finished
-                    $start_date = fake()->date();
-                    $end_date = fake()->date();
-                    $return_date = fake()->date(); // date
-                }else{
+
+
+                $switch = random_int(1,3);
+                $a = random_int(1, 4);
+                $b = $a + random_int(1, 4);
+                if($switch == 1){
+                    // complete
+                    $startDate = now()->subDays($b);
+                    $endDate = now()->subDays($a);
+                    }else if($switch == 2){
                     // in progress
+                    $startDate = now()->subDays($a);
+                    $endDate = now()->addDays($b);
+                }else{
+                    // awaiting
+                    $startDate = now()->addDays($a);
+                    $endDate = now()->addDays($b);
                 }
-                Rental::create([
-                    'name' => $name.' Rental#'.$i, 
-                    'start_date' => null, 
-                    'end_date' => null, 
-                    'return_date' => null, 
+                $rental =Rental::create([
+                    'name' => $name.' Rental #'.$i, 
+                    'start_date' => $startDate, 
+                    'end_date' => $endDate, 
+                    'return_date' => $endDate, 
                     'description' => null, 
-                    'is_complete' => $complete == 1 ? true : false, 
+                    'is_complete' => $switch == 1 ? true : false, 
                     'contract_uuid' => $contract->uuid, 
                     'user_uuid' => $user->uuid, 
                     'uuid' => Str::uuid(), 
                 ]);
+                // RENTAL EQUIPMENT
+                $equipment = Equipment::where('user_uuid', $user->uuid)->inRandomOrder()->get();
+                for($j = 0; $j < random_int(1, 3); $j++){
+                    $units = random_int(1, 3);
+                    $price = random_int(100, 1000);
+                    $total = round($units * $price, 2);
+                    RentalEquipment::create([
+                        'rental_uuid' => $rental->uuid, 
+                        'equipment_uuid' => $equipment[$j]->uuid, 
+                        'quantity' => strval(random_int(1, 5)), 
+                        'unit' => strval($units), 
+                        'price' => strval($price),
+                        'total' => strval($total), 
+                        'note' => null, 
+                        'uuid' => Str::uuid(), 
+                    ]);
+                }
+                // INVOICE
+                for($k = 0; $k < random_int(1, 2); $k++){
+                    $amount = random_int(100, 1000);
+                    $invoice = Invoice::create([
+                        'title' => null, 
+                        'purchase_order_number' => null, 
+                        'invoice_date' => null, 
+                        'sub_total' => null, 
+                        'tax' => null, 
+                        'total' => null, 
+                        'status' => null, 
+                        'due_date' => null, 
+                        'paid_date' => null, 
+                        'rental_uuid' => null, 
+                        'contract_uuid' => $contract->uuid, 
+                        'user_uuid' => $user->uuid, 
+                        'uuid' => Str::uuid(), 
+                    ]);
+                }
             }
         }
         // CONTRACT USERS
