@@ -158,14 +158,14 @@ class DemoSeeder extends Seeder
                 // RENTAL EQUIPMENT
                 $equipment = Equipment::where('user_uuid', $user->uuid)->inRandomOrder()->get();
                 for($j = 0; $j < random_int(1, 3); $j++){
-                    $units = random_int(1, 3);
+                    $quantity = random_int(1, 3);
                     $price = random_int(100, 1000);
-                    $total = round($units * $price, 2);
+                    $total = round($quantity * $price, 2);
                     RentalEquipment::create([
                         'rental_uuid' => $rental->uuid, 
                         'equipment_uuid' => $equipment[$j]->uuid, 
-                        'quantity' => strval(random_int(1, 5)), 
-                        'unit' => strval($units), 
+                        'quantity' => strval($quantity), 
+                        'unit' => null, 
                         'price' => strval($price),
                         'total' => strval($total), 
                         'note' => null, 
