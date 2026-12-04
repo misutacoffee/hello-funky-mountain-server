@@ -19,36 +19,38 @@ Route::get('guest/home', [GuestController::class, 'home']);
 Route::get('guest/enter-demo-mode', [GuestController::class, 'enterDemoMode']);
 
 // Route::middleware(['auth:sanctum', 'verified'])->group(function(){
-    Route::get('/home', [App\Http\Controllers\HomeController::class, 'show'])->middleware('auth:sanctum');
-    Route::resource('/contracts', ContractController::class)->middleware('auth:sanctum');
-    Route::resource('/equipment', EquipmentController::class)->middleware('auth:sanctum');
-    Route::resource('/invoices', InvoiceController::class)->middleware('auth:sanctum');
-    Route::get('/invoices/{uuid}/download', [InvoiceController::class, 'download'])->middleware('auth:sanctum');
-    Route::resource('/manufacturers', ManufacturerController::class);
-    Route::resource('/messages', MessageController::class)->middleware('auth:sanctum');
-    Route::resource('/models', ManufacturerModelController::class);
-    Route::resource('/notifications', NotificationController::class)->middleware('auth:sanctum');
-    Route::resource('/rentals', RentalController::class)->middleware('auth:sanctum');
-    Route::get('/manufacturers/{uuid}/models', [ManufacturerModelController::class, 'indexByManufacturer']);
-    Route::get('/manufacturers/{uuid}/models/create', [ManufacturerModelController::class, 'createByManufacturer'])->middleware('auth:sanctum');
-    Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
-    Route::get('/contracts/{uuid}/rentals', [RentalController::class, 'indexByContract'])->middleware('auth:sanctum');
-    Route::get('/contracts/{uuid}/invoices', [InvoiceController::class, 'indexByContract'])->middleware('auth:sanctum');
-    Route::get('/contracts/{uuid}/invoices/create', [InvoiceController::class, 'createByContract'])->middleware('auth:sanctum');
-    Route::get('/rentals/{uuid}/invoices', [InvoiceController::class, 'indexByRental'])->middleware('auth:sanctum');
-    Route::get('/rentals/{uuid}/invoices/create', [InvoiceController::class, 'createByRental'])->middleware('auth:sanctum');
+    Route::get('home', [App\Http\Controllers\HomeController::class, 'show'])->middleware('auth:sanctum', 'verified');
+    Route::resource('contracts', ContractController::class)->middleware('auth:sanctum', 'verified');
+    Route::resource('equipment', EquipmentController::class)->middleware('auth:sanctum', 'verified');
+    Route::resource('invoices', InvoiceController::class)->middleware('auth:sanctum', 'verified');
+    Route::get('invoices/{uuid}/download', [InvoiceController::class, 'download'])->middleware('auth:sanctum', 'verified');
+    Route::resource('manufacturers', ManufacturerController::class)->except(['index', 'show'])->middleware(['auth:sanctum', 'verified']);
+    Route::resource('manufacturers', ManufacturerController::class)->only(['index', 'show']);
+    Route::resource('messages', MessageController::class)->middleware('auth:sanctum', 'verified');
+    Route::resource('models', ModelController::class)->except(['index', 'show'])->middleware(['auth:sanctum', 'verified']);
+    Route::resource('models', ModelController::class)->only(['index', 'show']);
+    Route::resource('notifications', NotificationController::class)->middleware('auth:sanctum', 'verified');
+    Route::resource('rentals', RentalController::class)->middleware('auth:sanctum', 'verified');
+    Route::get('manufacturers/{uuid}/models', [ManufacturerModelController::class, 'indexByManufacturer']);
+    Route::get('manufacturers/{uuid}/models/create', [ManufacturerModelController::class, 'createByManufacturer'])->middleware('auth:sanctum', 'verified');
+    Route::post('logout', [AuthController::class, 'logout'])->middleware('auth:sanctum', 'verified');
+    Route::get('contracts/{uuid}/rentals', [RentalController::class, 'indexByContract'])->middleware('auth:sanctum', 'verified');
+    Route::get('contracts/{uuid}/invoices', [InvoiceController::class, 'indexByContract'])->middleware('auth:sanctum', 'verified');
+    Route::get('contracts/{uuid}/invoices/create', [InvoiceController::class, 'createByContract'])->middleware('auth:sanctum', 'verified');
+    Route::get('rentals/{uuid}/invoices', [InvoiceController::class, 'indexByRental'])->middleware('auth:sanctum', 'verified');
+    Route::get('rentals/{uuid}/invoices/create', [InvoiceController::class, 'createByRental'])->middleware('auth:sanctum', 'verified');
 // });
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
-Route::post('/reset-password', [AuthController::class, 'resetPassword']);
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('login', [AuthController::class, 'login']);
+Route::post('forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('reset-password', [AuthController::class, 'resetPassword']);
+Route::post('register', [AuthController::class, 'register']);
 
-Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+Route::get('email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
     $request->fulfill();
     return response()->json(['success' => true, 'message' => "Email successfully verified."]);
 })->middleware(['auth:sanctum'])->name('verification.verify');
 
-Route::post('/email/verification-notification', function (Request $request) {
+Route::post('email/verification-notification', function (Request $request) {
     $request->user()->sendEmailVerificationNotification();
     return response()->json(['success' => true, 'message' => "Verification link sent."]);
 })->middleware(['auth:sanctum', 'throttle:6,1'])->name('verification.send');

@@ -32,7 +32,7 @@ class DemoSeeder extends Seeder
             'name' => config('app.demo_user_name', 'Demo User'),
             'email' => config('app.demo_user_email', 'demo@hellofunkymountain.com'),
             'password' => Hash::make(config('app.demo_user_password', 'password')),
-            'email_verified_at' => null,
+            'email_verified_at' => now(),
             'is_active' => true, 
             'is_approved' => true, 
             'uuid' => Str::uuid(), 
