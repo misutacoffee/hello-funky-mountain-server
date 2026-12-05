@@ -21,7 +21,7 @@ class HomeController extends Controller
         $manufacturers = Manufacturer::get();
         $manufacturerModels = ManufacturerModel::get();
         $invoices = $user ?  Invoice::where('user_uuid', $user->uuid)->get() : [];
-        $rentals = $user ?  Rental::where('user_uuid', $user->uuid)->get() : [];
+        $rentals = $user ?  Rental::where('user_uuid', $user->uuid)->with(['contract', 'rentalEquipment' => ['equipment'], 'invoices'])->get() : [];
         $users = User::get();
         $homeData = [
             'contracts' => $contracts,
