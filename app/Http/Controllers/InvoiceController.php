@@ -73,9 +73,9 @@ class InvoiceController extends Controller
             'title' => 'nullable|string', 
             'purchase_order_number' => 'nullable|string', 
             'invoice_date' => 'nullable|string', 
-            'sub_total' => 'nullable|string', 
-            'tax' => 'nullable|string', 
-            'total' => 'nullable|string', 
+            'sub_total' => 'nullable|alpha_num', 
+            'tax' => 'nullable|alpha_num', 
+            'total' => 'nullable|alpha_num', 
             'status' => 'nullable|string', 
             'due_date' => 'nullable|string', 
             'paid_date' => 'nullable|string', 
@@ -97,10 +97,11 @@ class InvoiceController extends Controller
         return response()->json($invoice);
     }
 
-    public function download(string $uuid)
+    public function download(Request $request, string $uuid)
     {
-        $invoice = Invoice::where('uuid', $uuid)->with('contract', 'rental')->first();
-        $pdf = Pdf::loadView('pdf.invoice');
+        $invoice = Invoice::where('uuid', $uuid)->with(['contract', 'rental' => ['rentalEquipment' => ['equipment' => ['manufacturer', 'model']]]])->first()->toArray();
+        $user = $request->user()->toArray();
+        $pdf = Pdf::loadView('pdf.invoice', compact('user', 'invoice'));
         return $pdf->download('invoice.pdf');
     }
 
@@ -127,9 +128,9 @@ class InvoiceController extends Controller
             'title' => 'nullable|string', 
             'purchase_order_number' => 'nullable|string', 
             'invoice_date' => 'nullable|string', 
-            'sub_total' => 'nullable|string', 
-            'tax' => 'nullable|string', 
-            'total' => 'nullable|string', 
+            'sub_total' => 'nullable|alpha_num', 
+            'tax' => 'nullable|alpha_num', 
+            'total' => 'nullable|alpha_num', 
             'status' => 'nullable|string', 
             'due_date' => 'nullable|string', 
             'paid_date' => 'nullable|string', 
