@@ -21,6 +21,7 @@ class Contract extends Model
         'city',
         'state',
         'zip',
+        'website',
         'description',
         'note',
         'is_active',

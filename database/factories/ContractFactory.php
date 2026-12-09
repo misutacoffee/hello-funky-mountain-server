@@ -29,6 +29,7 @@ class ContractFactory extends Factory
             'city' => fake()->city(),
             'state' => fake()->stateAbbr(),
             'zip' => fake()->postcode(),
+            'website' => fake()->url(),
             'description' => fake()->optional(0.16)->paragraph(),
             'note' => fake()->optional(0.08)->paragraph(),
             'is_active' => true,

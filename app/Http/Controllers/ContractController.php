@@ -15,7 +15,7 @@ class ContractController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $contracts = Contract::where('user_uuid', $user->uuid)->get();
+        $contracts = Contract::where('user_uuid', $user->uuid)->withCount('invoices', 'rentals')->get();
         return response()->json(compact('contracts'));
     }
 
@@ -43,6 +43,7 @@ class ContractController extends Controller
             'city' => 'nullable|string', 
             'state' => 'nullable|string', 
             'zip' => 'nullable|string', 
+            'website' => 'nullable|string', 
             'description' => 'nullable|string', 
             'note' => 'nullable|string', 
             'is_active' => 'required|boolean', 
@@ -89,6 +90,7 @@ class ContractController extends Controller
             'city' => 'nullable|string', 
             'state' => 'nullable|string', 
             'zip' => 'nullable|string', 
+            'website' => 'nullable|string', 
             'description' => 'nullable|string', 
             'note' => 'nullable|string', 
             'is_active' => 'required|boolean', 

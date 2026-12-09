@@ -118,6 +118,7 @@ class DemoSeeder extends Seeder
                 'city' => fake()->city(), 
                 'state' => fake()->stateAbbr(), 
                 'zip' => fake()->postcode(), 
+                'website' => fake()->url(), 
                 'description' => null, 
                 'note' => null, 
                 'is_active' => true, 

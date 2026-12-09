@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('city')->nullable();
             $table->string('state')->nullable();
             $table->string('zip')->nullable();
+            $table->string('website')->nullable();
             $table->text('description')->nullable();
             $table->text('note')->nullable(); // create dedicated notes table?
             $table->boolean('is_active')->default(true);
