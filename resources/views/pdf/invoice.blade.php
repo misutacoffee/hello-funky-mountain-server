@@ -46,6 +46,20 @@
         .text-align-right {
             text-align: right;
         }
+
+        table.no-border {
+            /* collapses cell spacing */
+            border-collapse: collapse; 
+        }
+
+        table.no-border th, table.no-border td {
+            border: none; 
+        }
+
+        table.no-border td {
+            vertical-align: top;
+        }
+
     </style>
 </head>
 <body>
@@ -66,7 +80,7 @@
         </h2>
     </div>
     <div>
-        <table>
+        <table class="no-border">
             <tr>
                 <td class="text-align-right">
                     PO Number:
@@ -86,27 +100,15 @@
                     Bill to:
                 </td>
                 <td>
-                    <p>
-                        {{ $invoice['contract']['name'] }}
-                    </p>
-                    <p>
-                        {{ $invoice['contract']['primary_address'] }}
-                    </p>
+                    {{ $invoice['contract']['name'] }} <br> 
+                    {{ $invoice['contract']['primary_address'] }} <br> 
                     @if($invoice['contract']['secondary_address'])
-                        <p>
-                            {{ $invoice['contract']['secondary_address'] }}
-                        </p>
+                        {{ $invoice['contract']['secondary_address'] }} <br> 
                     @endif
-                    <p>
-                        {{ $invoice['contract']['city'] }}, {{ $invoice['contract']['state'] }} {{ $invoice['contract']['zip'] }}
-                    </p>
+                    {{ $invoice['contract']['city'] }}, {{ $invoice['contract']['state'] }} {{ $invoice['contract']['zip'] }}
                 </td>
-                <td>
-                    
-                </td>
-                <td>
-                    
-                </td>
+                <td></td>
+                <td></td>
             </tr>
         </table>
     </div>
