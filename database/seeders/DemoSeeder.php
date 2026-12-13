@@ -10,6 +10,8 @@ use App\Models\Equipment;
 use App\Models\Group;
 use App\Models\Invoice;
 use App\Models\ManufacturerModel;
+use App\Models\Message;
+use App\Models\Notification;
 use App\Models\Rental;
 use App\Models\RentalEquipment;
 use App\Models\RentalInvoice;
@@ -127,8 +129,6 @@ class DemoSeeder extends Seeder
             ]);
             // RENTAL 
             for($i = 0; $i < random_int(1, 3); $i++){
-
-
                 $switch = random_int(1,3);
                 $a = random_int(1, 4);
                 $b = $a + random_int(1, 4);
@@ -247,8 +247,50 @@ class DemoSeeder extends Seeder
             ]);
             $user->roles()->attach($role->uuid);
         }
-        // rentals 1-3x each contract
-
-        // invoice 1-2x each rental
+        // MESSAGES
+        $messageCount = 4;
+        $contractUsers = ContractUser::inRandomOrder()->limit($messageCount)->get()->toArray();
+        $messages = [
+            "Absolutely stellar performance! Keep up the good work!", 
+            "I can't get over how smoothly that event went!", 
+            "Hey, you have any 50mm lenses available next weekend?", 
+            "ONE HUNDRED BILLION STAR REVIEW!!!", 
+        ];
+        for($i = 0; $i < $messageCount; $i++){
+            $contractUser = $contractUsers[$i];
+            $interval = random_int(1, 4);
+            $date = now()->subDays($interval);
+            Message::create([
+                'message' => $messages[$i], 
+                'sent_date' => $date, 
+                'read_date' => null, 
+                'archived_date' => null, 
+                'deleted_date' => null, 
+                'sent_by_uuid' => $contractUser['uuid'], 
+                'sent_to_uuid' => $user->uuid, 
+                'uuid' => Str::uuid(), 
+            ]);
+        }
+        // NOTIFICATIONS
+        $notificationCount = 4;
+        $notifications = [
+            "A invoice is past due. Follow up?", 
+            "You had a rental with a contract around this time last year.  Reach out?", 
+            "Honey pies and butter bisquits!  You've unlocked a new tier! Check rewards?", 
+            "Your quarter end review is ready! View highlights?", 
+        ];
+        for($i = 0; $i < $notificationCount; $i++){
+            Notification::create([
+                'url' => null, 
+                'title' => $notifications[$i], 
+                'description' => null, 
+                'read_date' => null, 
+                'dismissed_date' => null, 
+                'is_read' => false, 
+                'user_uuid' => $user->uuid, 
+                'uuid' => Str::uuid(), 
+            ]);
+        }
     }
+
 }

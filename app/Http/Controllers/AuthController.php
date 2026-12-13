@@ -57,6 +57,8 @@ class AuthController extends Controller
 
     public function forgotPassword(Request $request)
     {
+        // TO DO 
+        // forgot-password creates reset records without authentication
         $request->validate([
             'email' => 'required | email', 
         ]);
@@ -71,11 +73,13 @@ class AuthController extends Controller
 
             Mail::to($user->email)->send(new PasswordResetNotification($user, $url));
         }
-        return response()->json(['user' => $user, 'success' => true, 'message' => "Please check your inbox for a password reset notification."]);
+        return response()->json(['success' => true, 'message' => "Please check your inbox for a password reset notification."]);
     }
 
     public function resetPassword(Request $request)
     {
+        // TO DO 
+        // Password reset ignores submitted tokens and expiry
         $request->validate([
             'token' => [
                 'required', 

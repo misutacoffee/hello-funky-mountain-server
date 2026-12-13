@@ -39,6 +39,10 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    public function messages(){
+        return $this->hasMany(Message::class, 'sent_to_uuid', 'uuid');
+    }
+    
     public function roles()
     {
         return $this->belongsToMany(Role::class, 'user_roles', 'user_uuid', 'role_uuid', 'uuid', 'uuid');
@@ -70,5 +74,5 @@ class User extends Authenticatable implements MustVerifyEmail
         }
         return true;
     }
-    
+
 }

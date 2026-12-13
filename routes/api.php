@@ -40,12 +40,17 @@ Route::get('guest/enter-demo-mode', [GuestController::class, 'enterDemoMode']);
     Route::get('rentals/{uuid}/invoices', [InvoiceController::class, 'indexByRental'])->middleware('auth:sanctum', 'verified');
     Route::get('rentals/{uuid}/invoices/create', [InvoiceController::class, 'createByRental'])->middleware('auth:sanctum', 'verified');
 // });
+
+// TO DO 
+// throttle 
 Route::post('login', [AuthController::class, 'login']);
 Route::post('forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('reset-password', [AuthController::class, 'resetPassword']);
 Route::post('register', [AuthController::class, 'register']);
 
 Route::get('email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+    // TO DO 
+    // validate signed link 
     $request->fulfill();
     return response()->json(['success' => true, 'message' => "Email successfully verified."]);
 })->middleware(['auth:sanctum'])->name('verification.verify');

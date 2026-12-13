@@ -17,6 +17,8 @@ class EquipmentController extends Controller
      */
     public function index()
     {
+        // TO DO 
+        // check user_uuid ownership 
         if(Auth::check()){
             $equipment = Equipment::where('user_uuid', Auth::user()->uuid)->with(['model' => ['manufacturer']])->get();
         }else{
@@ -30,6 +32,8 @@ class EquipmentController extends Controller
      */
     public function create(Request $request)
     {
+        // TO DO 
+        // do we need the user with this request? 
         $user = $request->user();
         $manufacturers = Manufacturer::get();
         $models = ManufacturerModel::get();
@@ -41,6 +45,8 @@ class EquipmentController extends Controller
      */
     public function store(Request $request)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $request->validate([
             'name' => 'required|string|max:255',
             'serial_number' => 'nullable|string|max:255',
@@ -64,6 +70,8 @@ class EquipmentController extends Controller
      */
     public function show(string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $equipment = Equipment::with('model', 'manufacturer')->where('uuid', $uuid)->first();
         if (!$equipment) {
             return response()->json(['message' => 'Equipment not found'], 404);
@@ -78,6 +86,8 @@ class EquipmentController extends Controller
      */
     public function edit(Request $request, string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $user = $request->user();
         $equipment = Equipment::where('uuid', $uuid)->with('manufacturer', 'model')->first();
         $manufacturers = Manufacturer::get();
@@ -90,6 +100,8 @@ class EquipmentController extends Controller
      */
     public function update(Request $request, string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $request->validate([
             'name' => 'required|string|max:255',
             'serial_number' => 'nullable|string|max:255',
@@ -113,6 +125,8 @@ class EquipmentController extends Controller
      */
     public function destroy(string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         Equipment::where('uuid', $uuid)->delete();
         return response()->json(['success' => true, 'message' => "Equipment successfully deleted from the database."]);
     }

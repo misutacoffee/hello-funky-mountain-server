@@ -23,6 +23,8 @@ class RentalController extends Controller
 
     public function indexByContract(Request $request, string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $contract = Contract::where('uuid', $uuid)->first();
         $rentals = Rental::where('contract_uuid', $uuid)->with('contract')->get();
         return response()->json(compact('contract', 'rentals'));
@@ -44,6 +46,10 @@ class RentalController extends Controller
      */
     public function store(Request $request)
     {
+        // TO DO 
+        // check user_uuid ownership 
+        // rental price and total use the decimal validation rule without its required precision parameter 
+        // use an explicit rule such as decimal:0,2 
         $request->validate([
             'name' => 'nullable|string', 
             'start_date' => 'nullable|string', 
@@ -104,6 +110,12 @@ class RentalController extends Controller
      */
     public function update(Request $request, string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
+        // rental price and total use the decimal validation rule without its required precision parameter 
+        // use an explicit rule such as decimal:0,2 
+        // the update handler uses a boolean OR expression instead of the submitted equipment array 
+        // use $request->input('rental_equipment', []) and test removing one item and clearing the selection
         $request->validate([
             'name' => 'nullable|string', 
             'start_date' => 'nullable|string', 
@@ -137,6 +149,8 @@ class RentalController extends Controller
      */
     public function destroy(string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         Rental::where('uuid', $uuid)->delete();
         return response()->json(['success' => true, 'message' => "This rental has been deleted from the database."]);
     }

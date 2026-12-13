@@ -32,6 +32,8 @@ class ContractController extends Controller
      */
     public function store(Request $request)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $request->validate([
             'name' => 'required|string', 
             'display_name' => 'nullable|string', 
@@ -59,6 +61,8 @@ class ContractController extends Controller
      */
     public function show(string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $contract = Contract::where('uuid', $uuid)->firstOrFail();
         $invoices = Invoice::where('contract_uuid', $contract->uuid)->get();
         $rentals = Rental::where('contract_uuid', $contract->uuid)->with('rentalEquipment')->get();
@@ -70,6 +74,8 @@ class ContractController extends Controller
      */
     public function edit(string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $contract = Contract::where('uuid', $uuid)->first();
         return response()->json($contract);
     }
@@ -79,6 +85,8 @@ class ContractController extends Controller
      */
     public function update(Request $request, string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         $request->validate([
             'name' => 'required|string', 
             'display_name' => 'nullable|string', 
@@ -106,6 +114,8 @@ class ContractController extends Controller
      */
     public function destroy(string $uuid)
     {
+        // TO DO 
+        // check user_uuid ownership 
         Contract::where('uuid', $uuid)->delete();
         return response()->json(['success' => true, 'message' => "Contract successfully deleted from the database."]);
     }

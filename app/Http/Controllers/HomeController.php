@@ -8,6 +8,8 @@ use App\Models\Equipment;
 use App\Models\Invoice;
 use App\Models\Manufacturer;
 use App\Models\ManufacturerModel;
+use App\Models\Message;
+use App\Models\Notification;
 use App\Models\Rental;
 use App\Models\User;
 
@@ -23,11 +25,17 @@ class HomeController extends Controller
         $invoices = $user ?  Invoice::where('user_uuid', $user->uuid)->get() : [];
         $rentals = $user ?  Rental::where('user_uuid', $user->uuid)->with(['contract', 'rentalEquipment' => ['equipment'], 'invoices'])->get() : [];
         $users = User::get();
+        // TO DO 
+        // probably only need a count, but only bring unread or relevant messages and notifications 
+        $messages = Message::where('sent_to_uuid', $user->uuid)->get();
+        $notifications = Notification::where('user_uuid', $user->uuid)->get();
         $homeData = [
             'contracts' => $contracts,
             'equipment' => $equipment,
             'manufacturers' => $manufacturers,
             'manufacturerModels' => $manufacturerModels,
+            'messages' => $messages,
+            'notifications' => $notifications,
             'invoices' => $invoices,
             'rentals' => $rentals,
             'users' => $users,

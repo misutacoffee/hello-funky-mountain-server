@@ -23,6 +23,8 @@ return new class extends Migration
             $table->string('status')->nullable();
             $table->boolean('is_active')->default(true);
             $table->foreignUuid('user_uuid')->constrained('users', 'uuid')->onDelete('cascade');
+            // TO DO 
+            // cascade delete incorrect - should not cascade through deleting models on manufacturer delete 
             $table->foreignUuid('manufacturer_model_uuid')->constrained('manufacturer_models', 'uuid')->onDelete('cascade');
             $table->uuid('uuid')->unique();
             $table->timestamps();
