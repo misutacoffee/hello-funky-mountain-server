@@ -146,7 +146,7 @@ class DemoSeeder extends Seeder
                     $endDate = now()->addDays($b);
                 }
                 $rental =Rental::create([
-                    'name' => $name.' Rental #'.$i, 
+                    'name' => $name.' Rental #'.$i+1, 
                     'start_date' => $startDate, 
                     'end_date' => $endDate, 
                     'return_date' => $endDate, 
