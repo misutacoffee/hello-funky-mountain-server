@@ -27,8 +27,8 @@ class HomeController extends Controller
         $users = User::get();
         // TO DO 
         // probably only need a count, but only bring unread or relevant messages and notifications 
-        $messages = Message::where('sent_to_uuid', $user->uuid)->get();
-        $notifications = Notification::where('user_uuid', $user->uuid)->get();
+        $messages = Message::where('sent_to_uuid', $user->uuid)->whereNull('deleted_date')->get();
+        $notifications = Notification::where('user_uuid', $user->uuid)->whereNull('dismissed_date')->get();
         $homeData = [
             'contracts' => $contracts,
             'equipment' => $equipment,
