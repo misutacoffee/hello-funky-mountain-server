@@ -29,6 +29,7 @@ class DemoSeeder extends Seeder
     public function run(): void
     {
         // DEMO USER
+        $invoiceIndex = 1;
         $role = Role::where('name', 'user')->firstOrFail();
         $user = User::create([
             'name' => config('app.demo_user_name', 'Demo User'),
@@ -177,7 +178,7 @@ class DemoSeeder extends Seeder
                 for($k = 0; $k < random_int(1, 2); $k++){
                     $amount = random_int(100, 1000);
                     $invoice = Invoice::create([
-                        'title' => null, 
+                        'title' => $name.' Invoice ID #'.$invoiceIndex, 
                         'purchase_order_number' => null, 
                         'invoice_date' => null, 
                         'sub_total' => null, 
@@ -191,6 +192,7 @@ class DemoSeeder extends Seeder
                         'user_uuid' => $user->uuid, 
                         'uuid' => Str::uuid(), 
                     ]);
+                    $invoiceIndex++;
                 }
             }
         }
