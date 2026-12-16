@@ -31,7 +31,7 @@ class DemoSeeder extends Seeder
         // DEMO USER
         $invoiceIndex = 1;
         $role = Role::where('name', 'user')->firstOrFail();
-        $user = User::create([
+        $demoUser = User::create([
             'name' => config('app.demo_user_name', 'Demo User'),
             'email' => config('app.demo_user_email', 'demo@hellofunkymountain.com'),
             'password' => Hash::make(config('app.demo_user_password', 'password')),
@@ -41,7 +41,7 @@ class DemoSeeder extends Seeder
             'uuid' => Str::uuid(), 
             'remember_token' => null,
         ]);
-        $user->roles()->attach($role->uuid);
+        $demoUser->roles()->attach($role->uuid);
         // EQUIPMENT
         $equipmentNames = [
             'Sorsha',
@@ -82,7 +82,7 @@ class DemoSeeder extends Seeder
                 'rental_unit' => null, 
                 'status' => null, 
                 'is_active' => true, 
-                'user_uuid' => $user->uuid, 
+                'user_uuid' => $demoUser->uuid, 
                 'manufacturer_model_uuid' => $model->uuid, 
                 'uuid' => fake()->uuid(), 
             ]);
@@ -125,7 +125,7 @@ class DemoSeeder extends Seeder
                 'description' => null, 
                 'note' => null, 
                 'is_active' => true, 
-                'user_uuid' => $user->uuid, 
+                'user_uuid' => $demoUser->uuid, 
                 'uuid' => Str::uuid(), 
             ]);
             // RENTAL 
@@ -154,11 +154,11 @@ class DemoSeeder extends Seeder
                     'description' => null, 
                     'is_complete' => $switch == 1 ? true : false, 
                     'contract_uuid' => $contract->uuid, 
-                    'user_uuid' => $user->uuid, 
+                    'user_uuid' => $demoUser->uuid, 
                     'uuid' => Str::uuid(), 
                 ]);
                 // RENTAL EQUIPMENT
-                $equipment = Equipment::where('user_uuid', $user->uuid)->inRandomOrder()->get();
+                $equipment = Equipment::where('user_uuid', $demoUser->uuid)->inRandomOrder()->get();
                 for($j = 0; $j < random_int(1, 3); $j++){
                     $quantity = random_int(1, 3);
                     $price = random_int(100, 1000);
@@ -189,7 +189,7 @@ class DemoSeeder extends Seeder
                         'paid_date' => null, 
                         'rental_uuid' => null, 
                         'contract_uuid' => $contract->uuid, 
-                        'user_uuid' => $user->uuid, 
+                        'user_uuid' => $demoUser->uuid, 
                         'uuid' => Str::uuid(), 
                     ]);
                     $invoiceIndex++;
@@ -237,7 +237,7 @@ class DemoSeeder extends Seeder
             'Jordan Robbins', 
         ];
         foreach($contractUserNames as $name){
-            $user = User::create([
+            $contractUser = User::create([
                 'name' => $name, 
                 'email' => fake()->email(), 
                 'password' => Hash::make('password'), 
@@ -247,7 +247,7 @@ class DemoSeeder extends Seeder
                 'uuid' => Str::uuid(), 
                 'remember_token' => null,
             ]);
-            $user->roles()->attach($role->uuid);
+            $contractUser->roles()->attach($role->uuid);
         }
         // MESSAGES
         $messageCount = 4;
@@ -269,27 +269,31 @@ class DemoSeeder extends Seeder
                 'archived_date' => null, 
                 'deleted_date' => null, 
                 'sent_by_uuid' => $contractUser['uuid'], 
-                'sent_to_uuid' => $user->uuid, 
+                'sent_to_uuid' => $demoUser->uuid, 
                 'uuid' => Str::uuid(), 
             ]);
         }
         // NOTIFICATIONS
-        $notificationCount = 4;
+        $notificationCount = 7;
         $notifications = [
             "A invoice is past due. Follow up?", 
             "You had a rental with a contract around this time last year.  Reach out?", 
             "Honey pies and butter bisquits!  You've unlocked a new tier! Check rewards?", 
             "Your quarter end review is ready! View highlights?", 
+            "Charles Fredley Nurble sent you a funky shout out.", 
+            "New funky features available right funking now!", 
+            "New message from Mahlanta, Georgia.", 
+            "Someone wants to partner with yewww.", 
         ];
         for($i = 0; $i < $notificationCount; $i++){
             Notification::create([
                 'url' => null, 
                 'title' => $notifications[$i], 
-                'description' => null, 
+                'description' => fake()->realText($maxNbChars = 200, $indexSize = 2), // faker
                 'read_date' => null, 
                 'dismissed_date' => null, 
                 'is_read' => false, 
-                'user_uuid' => $user->uuid, 
+                'user_uuid' => $demoUser->uuid, // this is not the correct uuid - it may be from creating contract users?
                 'uuid' => Str::uuid(), 
             ]);
         }

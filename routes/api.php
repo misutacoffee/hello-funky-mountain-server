@@ -29,6 +29,7 @@ Route::get('guest/enter-demo-mode', [GuestController::class, 'enterDemoMode']);
     Route::resource('messages', MessageController::class)->middleware('auth:sanctum', 'verified');
     Route::resource('models', ManufacturerModelController::class)->except(['index', 'show'])->middleware(['auth:sanctum', 'verified']);
     Route::resource('models', ManufacturerModelController::class)->only(['index', 'show']);
+    Route::get('notifications/dismiss-all', [NotificationController::class, 'dismissAll'])->middleware(['auth:sanctum', 'verified']);
     Route::resource('notifications', NotificationController::class)->middleware('auth:sanctum', 'verified');
     Route::resource('rentals', RentalController::class)->middleware('auth:sanctum', 'verified');
     Route::get('manufacturers/{uuid}/models', [ManufacturerModelController::class, 'indexByManufacturer']);
