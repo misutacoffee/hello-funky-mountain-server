@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
-            $table->string('url')->nullable();
+            $table->string('url')->nullable(); // not sure if this is needed
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('read_date')->nullable();

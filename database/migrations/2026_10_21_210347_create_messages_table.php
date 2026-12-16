@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
-            $table->text('message')->nullable();
+            $table->text('message')->nullable(); // maybe split to two fields 'title' and 'body'
             $table->string('sent_date')->nullable();
             $table->string('read_date')->nullable();
             $table->string('archived_date')->nullable();
