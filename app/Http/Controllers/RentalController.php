@@ -23,10 +23,9 @@ class RentalController extends Controller
 
     public function indexByContract(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $contract = Contract::where('uuid', $uuid)->first();
-        $rentals = Rental::where('contract_uuid', $uuid)->with('contract')->get();
+        $user = $request->user();
+        $contract = Contract::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->first();
+        $rentals = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->with('contract')->get();
         return response()->json(compact('contract', 'rentals'));
     }
 
@@ -47,7 +46,7 @@ class RentalController extends Controller
     public function store(Request $request)
     {
         // TO DO 
-        // check user_uuid ownership 
+        // check user_uuid ownership?
         // rental price and total use the decimal validation rule without its required precision parameter 
         // use an explicit rule such as decimal:0,2 
         $request->validate([
@@ -85,7 +84,7 @@ class RentalController extends Controller
         $user = $request->user();
         $equipment = Equipment::where('user_uuid', $user->uuid)->with('model', 'manufacturer')->get(); // needed?
         $invoices = Invoice::where('rental_uuid', $uuid)->get();
-        $rental = Rental::where('uuid', $uuid)->first();
+        $rental = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->first();
         $contract = Contract::where('uuid', $rental->contract_uuid)->first();
         $rentalEquipment = RentalEquipment::where('rental_uuid', $uuid)->with(['equipment' => ['manufacturer', 'model']])->get();
         return response()->json(compact('contract', 'equipment', 'invoices', 'rental', 'rentalEquipment'));
@@ -99,7 +98,7 @@ class RentalController extends Controller
         $user = $request->user();
         $contracts = Contract::where('user_uuid', $user->uuid)->get();
         $equipment = Equipment::where('user_uuid', $user->uuid)->with('model', 'manufacturer')->get();
-        $rental = Rental::where('uuid', $uuid)->with('contract', 'rentalEquipment')->first();
+        $rental = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->with('contract', 'rentalEquipment')->first();
         $rentalEquipment = RentalEquipment::where('rental_uuid', $uuid)->get();
         $contract = Contract::where('uuid', $rental->contract_uuid)->first();
         return response()->json(compact('contracts', 'equipment', 'rental', 'rentalEquipment', 'contract'));
@@ -135,7 +134,8 @@ class RentalController extends Controller
             'rental_equipment.*.note' => 'nullable|string', 
             'rental_equipment.*.uuid' => 'required|uuid',  
         ]);
-        $rental = Rental::where('uuid', $uuid)->update($request->except('rental_equipment'));
+        $user = $request->user();
+        $rental = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->update($request->except('rental_equipment'));
         $equipmentUuids = collect($request['rental_equipment'] || [])->pluck('equipment_uuid');
         RentalEquipment::where('rental_uuid', $uuid)->whereNotIn('equipment_uuid', $equipmentUuids)->delete();
         foreach($request['rental_equipment'] as $rentalEquipment){
@@ -147,11 +147,10 @@ class RentalController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $uuid)
+    public function destroy(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        Rental::where('uuid', $uuid)->delete();
+        $user = $request->user();
+        Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->delete();
         return response()->json(['success' => true, 'message' => "This rental has been deleted from the database."]);
     }
 }

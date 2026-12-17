@@ -17,8 +17,6 @@ class EquipmentController extends Controller
      */
     public function index()
     {
-        // TO DO 
-        // check user_uuid ownership 
         if(Auth::check()){
             $equipment = Equipment::where('user_uuid', Auth::user()->uuid)->with(['model' => ['manufacturer']])->get();
         }else{
@@ -32,12 +30,9 @@ class EquipmentController extends Controller
      */
     public function create(Request $request)
     {
-        // TO DO 
-        // do we need the user with this request? 
-        $user = $request->user();
         $manufacturers = Manufacturer::get();
         $models = ManufacturerModel::get();
-        return response()->json(['user' => $user, 'manufacturers' => $manufacturers, 'models' => $models]);
+        return response()->json(['manufacturers' => $manufacturers, 'models' => $models]);
     }
 
     /**
@@ -46,7 +41,7 @@ class EquipmentController extends Controller
     public function store(Request $request)
     {
         // TO DO 
-        // check user_uuid ownership 
+        // check user_uuid ownership? 
         $request->validate([
             'name' => 'required|string|max:255',
             'serial_number' => 'nullable|string|max:255',
@@ -68,11 +63,10 @@ class EquipmentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $uuid)
+    public function show(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $equipment = Equipment::with('model', 'manufacturer')->where('uuid', $uuid)->first();
+        $user = $request->user();
+        $equipment = Equipment::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->with('model', 'manufacturer')->first();
         if (!$equipment) {
             return response()->json(['message' => 'Equipment not found'], 404);
         }
@@ -86,10 +80,8 @@ class EquipmentController extends Controller
      */
     public function edit(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $user = $request->user();
-        $equipment = Equipment::where('uuid', $uuid)->with('manufacturer', 'model')->first();
+        $equipment = Equipment::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->with('manufacturer', 'model')->first();
         $manufacturers = Manufacturer::get();
         $models = ManufacturerModel::get();
         return response()->json(['equipment' => $equipment, 'user' => $user, 'manufacturers' => $manufacturers, 'models' => $models]);
@@ -100,8 +92,6 @@ class EquipmentController extends Controller
      */
     public function update(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $request->validate([
             'name' => 'required|string|max:255',
             'serial_number' => 'nullable|string|max:255',
@@ -116,7 +106,8 @@ class EquipmentController extends Controller
             'manufacturer_model_uuid' => 'required|uuid',
             'uuid' => 'required|uuid',
         ]);
-        $equipment = Equipment::where('uuid', $uuid)->update($request->all());
+        $user = $request->user();
+        $equipment = Equipment::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->update($request->all());
         return response()->json(['equipment' => $equipment, 'success' => true, 'message' => "Equipment successfully updated to the database."]);
     }
 
@@ -125,9 +116,8 @@ class EquipmentController extends Controller
      */
     public function destroy(string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        Equipment::where('uuid', $uuid)->delete();
+        $user = $request->user();
+        Equipment::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->delete();
         return response()->json(['success' => true, 'message' => "Equipment successfully deleted from the database."]);
     }
 }

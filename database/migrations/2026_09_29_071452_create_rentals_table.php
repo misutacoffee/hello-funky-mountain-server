@@ -20,11 +20,8 @@ return new class extends Migration
             $table->date('return_date')->nullable();
             $table->text('description')->nullable();
             $table->boolean('is_complete')->default(false);
-            // TO DO 
-            // invoices reference contracts and rentals without foreign keys, while deleting a contract cascades into its rentals
-            // add restrictive invoice foreign keys and return a clear error when deleting referenced contracts or rentals
-            $table->foreignUuid('contract_uuid')->constrained('contracts', 'uuid')->onDelete('cascade');
-            $table->foreignUuid('user_uuid')->constrained('users', 'uuid')->onDelete('cascade');
+            $table->uuid('contract_uuid');
+            $table->uuid('user_uuid');
             $table->uuid('uuid')->unique();
             $table->timestamps();
         });

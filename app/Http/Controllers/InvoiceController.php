@@ -20,21 +20,19 @@ class InvoiceController extends Controller
         return response()->json(compact('invoices'));
     }
 
-    public function indexByContract(Request $request, $contractUuid)
+    public function indexByContract(Request $request, $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $contract = Contract::where('uuid', $contractUuid)->firstOrFail();
-        $invoices = Invoice::where('contract_uuid', $contractUuid)->with('contract', 'rental')->get();
+        $user = $request->user();
+        $contract = Contract::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->firstOrFail();
+        $invoices = Invoice::where('contract_uuid', $uuid)->with('contract', 'rental')->get();
         return response()->json(compact('contract', 'invoices'));
     }
 
-    public function indexByRental(Request $request, $rentalUuid)
+    public function indexByRental(Request $request, $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $rental = Rental::where('uuid', $rentalUuid)->firstOrFail();
-        $invoices = Invoice::where('rental_uuid', $rentalUuid)->with('contract', 'rental')->get();
+        $user = $request->user();
+        $rental = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->firstOrFail();
+        $invoices = Invoice::where('rental_uuid', $uuid)->with('contract', 'rental')->get();
         return response()->json(compact('rental', 'invoices'));
     }
 
@@ -51,8 +49,6 @@ class InvoiceController extends Controller
 
     public function createByContract(Request $request, string $contractUuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $user = $request->user();
         $contracts = Contract::where('user_uuid', $user->uuid)->get();
         $rentals = Rental::where('user_uuid', $user->uuid)->get();
@@ -60,14 +56,12 @@ class InvoiceController extends Controller
         return response()->json(compact('contract', 'contracts', 'rentals'));
     }
 
-    public function createByRental(Request $request, string $rentalUuid)
+    public function createByRental(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $user = $request->user();
         $contracts = Contract::where('user_uuid', $user->uuid)->get();
         $rentals = Rental::where('user_uuid', $user->uuid)->get();
-        $rental = Rental::where('uuid', $rentalUuid)->firstOrFail();
+        $rental = Rental::where('uuid', $uuid)->firstOrFail();
         $contract = Contract::where('uuid', $rental->contract_uuid)->first();
         return response()->json(compact('rental', 'contract', 'contracts', 'rentals'));
     }
@@ -78,7 +72,7 @@ class InvoiceController extends Controller
     public function store(Request $request)
     {
         // TO DO 
-        // check user_uuid ownership 
+        // check user_uuid ownership? 
         $request->validate([
             'title' => 'nullable|string', 
             'purchase_order_number' => 'nullable|string', 
@@ -101,19 +95,17 @@ class InvoiceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $uuid)
+    public function show(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $invoice = Invoice::where('uuid', $uuid)->with('contract', 'rental')->first();
+        $user = $request->user();
+        $invoice = Invoice::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->with('contract', 'rental')->first();
         return response()->json($invoice);
     }
 
     public function download(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $invoice = Invoice::where('uuid', $uuid)->with(['contract', 'rental' => ['rentalEquipment' => ['equipment' => ['manufacturer', 'model']]]])->first()->toArray();
+        $user = $request->user();
+        $invoice = Invoice::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->with(['contract', 'rental' => ['rentalEquipment' => ['equipment' => ['manufacturer', 'model']]]])->first()->toArray();
         $user = $request->user()->toArray();
         $pdf = Pdf::loadView('pdf.invoice', compact('user', 'invoice'));
         return $pdf->download('invoice.pdf');
@@ -124,10 +116,8 @@ class InvoiceController extends Controller
      */
     public function edit(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $user = $request->user();
-        $invoice = Invoice::where('uuid', $uuid)->firstOrFail();
+        $invoice = Invoice::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->firstOrFail();
         $contract = $invoice->contract_uuid ? Contract::where('uuid', $invoice->contract_uuid)->first() : null;
         $rental = $invoice->rental_uuid ? Rental::where('uuid', $invoice->rental_uuid)->first() : null;
         $contracts = Contract::where('user_uuid', $user->uuid)->get();
@@ -140,8 +130,6 @@ class InvoiceController extends Controller
      */
     public function update(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $request->validate([
             'title' => 'nullable|string', 
             'purchase_order_number' => 'nullable|string', 
@@ -157,18 +145,18 @@ class InvoiceController extends Controller
             'user_uuid' => 'required|uuid', 
             'uuid' => 'required|uuid', 
         ]);
-        $invoice = Invoice::where('uuid', $uuid)->update($request->all());
+        $user = $request->user();
+        $invoice = Invoice::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->update($request->all());
         return response()->json(['invoice' => $invoice, 'success' => true, 'message' => "Invoice successfully updated to the database."]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $uuid)
+    public function destroy(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        Invoice::where('uuid', $uuid)->delete();
+        $user = $request->user();
+        Invoice::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->delete();
         return response()->json(['success' => true, 'message' => "This invoice has been deleted from the database."]);
     }
 }

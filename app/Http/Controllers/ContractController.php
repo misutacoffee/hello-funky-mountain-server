@@ -32,8 +32,6 @@ class ContractController extends Controller
      */
     public function store(Request $request)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $request->validate([
             'name' => 'required|string', 
             'display_name' => 'nullable|string', 
@@ -59,11 +57,10 @@ class ContractController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $uuid)
+    public function show(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $contract = Contract::where('uuid', $uuid)->firstOrFail();
+        $user = $request->user();
+        $contract = Contract::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->firstOrFail();
         $invoices = Invoice::where('contract_uuid', $contract->uuid)->get();
         $rentals = Rental::where('contract_uuid', $contract->uuid)->with('rentalEquipment')->get();
         return response()->json(compact('contract', 'invoices', 'rentals'));
@@ -72,11 +69,10 @@ class ContractController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $uuid)
+    public function edit(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        $contract = Contract::where('uuid', $uuid)->first();
+        $user = $request->user();
+        $contract = Contract::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->firstOrFail();
         return response()->json($contract);
     }
 
@@ -85,8 +81,6 @@ class ContractController extends Controller
      */
     public function update(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
         $request->validate([
             'name' => 'required|string', 
             'display_name' => 'nullable|string', 
@@ -105,18 +99,18 @@ class ContractController extends Controller
             'user_uuid' => 'required|uuid', 
             'uuid' => 'required|uuid', 
         ]);
-        $contract = Contract::where('uuid', $uuid)->update($request->all());
+        $user = $request->user();
+        $contract = Contract::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->update($request->all());
         return response()->json(['contract' => $contract, 'success' => true, 'message' => "Contract successfully updated to the database."]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $uuid)
+    public function destroy(Request $request, string $uuid)
     {
-        // TO DO 
-        // check user_uuid ownership 
-        Contract::where('uuid', $uuid)->delete();
+        $user = $request->user();
+        Contract::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->delete();
         return response()->json(['success' => true, 'message' => "Contract successfully deleted from the database."]);
     }
 }
