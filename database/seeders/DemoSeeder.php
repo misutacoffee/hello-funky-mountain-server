@@ -263,13 +263,15 @@ class DemoSeeder extends Seeder
             $interval = random_int(1, 4);
             $date = now()->subDays($interval);
             Message::create([
-                'message' => $messages[$i], 
+                'title' => $messages[$i], 
+                'body' => fake()->realText($maxNbChars = 200, $indexSize = 2), 
                 'sent_date' => $date, 
                 'read_date' => null, 
                 'archived_date' => null, 
                 'deleted_date' => null, 
                 'sent_by_uuid' => $contractUser['uuid'], 
                 'sent_to_uuid' => $demoUser->uuid, 
+                'user_uuid' => $demoUser->uuid, 
                 'uuid' => Str::uuid(), 
             ]);
         }

@@ -13,7 +13,7 @@ class MessageController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
-        $messages = Message::where('user_uuid', $user->uuid)->get();
+        $messages = Message::where('sent_to_uuid', $user->uuid)->with('sentBy', 'sentTo')->get();
         return response()->json(compact('messages'));
     }
 
@@ -36,9 +36,11 @@ class MessageController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $uuid)
+    public function show(Request $request, string $uuid)
     {
-        //
+        $user = $request->user();
+        $message = Message::where('user_uuid', $user->uuid)->orWhere('sent_to_uuid', $user->uuid)->with('sentBy', 'sentTo')->first();
+        return response()->json(compact('message'));
     }
 
     /**
@@ -62,6 +64,7 @@ class MessageController extends Controller
      */
     public function destroy(string $uuid)
     {
-        //
+        Message::where('uuid', $uuid)->delete();
+        return response()->json(['success' => true, 'message' => "Message successfully deleted from the database."]);
     }
 }

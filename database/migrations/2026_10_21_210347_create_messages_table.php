@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
-            $table->text('message')->nullable(); // maybe split to two fields 'title' and 'body'
+            $table->text('title')->nullable(); 
+            $table->text('body')->nullable(); 
             $table->string('sent_date')->nullable();
             $table->string('read_date')->nullable();
             $table->string('archived_date')->nullable();
@@ -21,6 +22,7 @@ return new class extends Migration
             $table->boolean('marked_as_read')->nullable();
             $table->uuid('sent_by_uuid');
             $table->uuid('sent_to_uuid')->nullable();
+            $table->uuid('user_uuid')->nullable();
             $table->uuid('uuid')->unique();
             $table->timestamps();
         });
