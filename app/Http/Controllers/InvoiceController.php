@@ -74,7 +74,7 @@ class InvoiceController extends Controller
         // TO DO 
         // check user_uuid ownership? 
         $request->validate([
-            'title' => 'nullable|string', 
+            'title' => 'required|string', 
             'purchase_order_number' => 'nullable|string', 
             'invoice_date' => 'nullable|string', 
             'sub_total' => 'nullable|alpha_num', 
@@ -131,7 +131,7 @@ class InvoiceController extends Controller
     public function update(Request $request, string $uuid)
     {
         $request->validate([
-            'title' => 'nullable|string', 
+            'title' => 'required|string', 
             'purchase_order_number' => 'nullable|string', 
             'invoice_date' => 'nullable|string', 
             'sub_total' => 'nullable|alpha_num', 

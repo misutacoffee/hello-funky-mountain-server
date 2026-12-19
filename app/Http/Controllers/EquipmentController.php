@@ -114,7 +114,7 @@ class EquipmentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $uuid)
+    public function destroy(Request $request, string $uuid)
     {
         $user = $request->user();
         Equipment::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->delete();
