@@ -25,7 +25,7 @@ class RentalController extends Controller
     {
         $user = $request->user();
         $contract = Contract::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->first();
-        $rentals = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->with('contract')->get();
+        $rentals = Rental::where([['contract_uuid', $uuid], ['user_uuid', $user->uuid]])->with('contract')->get();
         return response()->json(compact('contract', 'rentals'));
     }
 
@@ -69,7 +69,7 @@ class RentalController extends Controller
             'rental_equipment.*.uuid' => 'required|uuid',  
         ]);
         $rental = Rental::create($request->except('rental_equipment'));
-        foreach($request['rental_equipment'] as $rentalEquipment){
+        foreach($request->input('rental_equipment', []) as $rentalEquipment){
             RentalEquipment::create($rentalEquipment);
         }
         $rental->with('contract', 'rentalEquipment');
@@ -138,7 +138,7 @@ class RentalController extends Controller
         $rental = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->update($request->except('rental_equipment'));
         $equipmentUuids = collect($request['rental_equipment'])->pluck('equipment_uuid');
         RentalEquipment::where('rental_uuid', $uuid)->whereNotIn('equipment_uuid', $equipmentUuids)->delete();
-        foreach($request['rental_equipment'] as $rentalEquipment){
+        foreach($request->input('rental_equipment', []) as $rentalEquipment){
             RentalEquipment::updateOrCreate(['uuid' => $rentalEquipment['uuid']], $rentalEquipment);
         }
         return response()->json(['rental' => $rental, 'success' => true, 'message' => "Rental successfully updated to the database."]);

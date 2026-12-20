@@ -128,7 +128,7 @@
                     Amount
                 </th>
             </tr>
-            @if(!$invoice['rental'] || !$invoice['rental'['rental_equipment']])
+            @if(empty($invoice['rental']) || empty($invoice['rental']['rental_equipment']))
                 <tr>
                     <td>
                         N/A 
