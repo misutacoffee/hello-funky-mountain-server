@@ -136,7 +136,7 @@ class RentalController extends Controller
         ]);
         $user = $request->user();
         $rental = Rental::where([['uuid', $uuid], ['user_uuid', $user->uuid]])->update($request->except('rental_equipment'));
-        $equipmentUuids = collect($request['rental_equipment'] || [])->pluck('equipment_uuid');
+        $equipmentUuids = collect($request['rental_equipment'])->pluck('equipment_uuid');
         RentalEquipment::where('rental_uuid', $uuid)->whereNotIn('equipment_uuid', $equipmentUuids)->delete();
         foreach($request['rental_equipment'] as $rentalEquipment){
             RentalEquipment::updateOrCreate(['uuid' => $rentalEquipment['uuid']], $rentalEquipment);
